@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crazy Glam Studio | Turnos Online</title>
+  <style>
+    :root {
+      --bg: #fdf8fa;
+      --card: #ffffff;
+      --primary: #d63384;
+      --primary-dark: #b02268;
+      --accent: #f8e1ec;
+      --text: #2b2126;
+      --muted: #6e5d65;
+      --border: #eed7e2;
+      --success: #198754;
+      --whatsapp: #25d366;
+      --danger: #dc3545;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2b2126 0%, #4a2538 100%);
+      color: #fff;
+      padding: 20px 16px 26px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .admin-btn-top {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: #f3cfe0;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: -14px auto 0;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(214, 51, 132, 0.05);
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .service-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .service-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-item.selected {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+
+    .service-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .service-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .service-price {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="date"],
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .slot-btn {
+      padding: 10px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .slot-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .info-notice {
+      background: #fff4f8;
+      border-left: 4px solid var(--primary);
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #cfa7ba;
+      cursor: not-allowed;
+    }
+
+    .btn-whatsapp {
+      display: block;
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      background: #f1e6ec;
+      color: var(--text);
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 12px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .confirmation-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .confirmation-box h2 {
+      color: var(--success);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-list {
+      text-align: left;
+      background: #faf3f7;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .summary-list p {
+      margin-bottom: 5px;
+    }
+
+    /* Admin styles */
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 9px 6px;
+      border: 1px solid var(--border);
+      background: #faf3f7;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 9px;
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="admin-btn-top" id="toggleAdminBtn">Admin</button>
+    <h1>Crazy Glam Studio</h1>
+    <p>Pestañas &bull; Cejas &bull; Reserva Online</p>
+    <div class="sync-badge" id="syncStatus">Conectando a la nube...</div>
+  </header>
+
+  <div class="container">
+    <!-- VISTA CLIENTA -->
+    <main id="clientView">
+      <!-- Paso 1: Servicio -->
+      <section class="card">
+        <div class="step-title"><span class="step-badge">1</span> Elegí tu servicio</div>
+        <div id="servicesList"></div>
+      </section>
+
+      <!-- Paso 2: Fecha y Hora -->
+      <section class="card">
+        <div class="step-title"><span class="step-badge">2</span> Elegí día y horario</div>
+        <label for="dateInput">Fecha (Lunes a Sábados)</label>
+        <input type="date" id="dateInput" />
+        <div id="slotsContainer">
+          <p class="status-msg">Seleccioná un servicio y una fecha para ver horarios disponibles.</p>
+        </div>
+      </section>
+
+      <!-- Paso 3: Datos de la clienta -->
+      <section class="card">
+        <div class="step-title"><span class="step-badge">3</span> Tus datos</div>
+        <label for="clientName">Nombre y apellido *</label>
+        <input type="text" id="clientName" placeholder="Ej: Camila López" />
+
+        <label for="clientPhone">Tu WhatsApp *</label>
+        <input type="tel" id="clientPhone" placeholder="Ej: 2954 123456" />
+
+        <label for="clientNotes">Notas opcionales (ej: retoque, consulta)</label>
+        <textarea id="clientNotes" rows="2" placeholder="Opcional..."></textarea>
+
+        <div class="info-notice">
+          Si tu servicio requiere indicaciones o cuidados previos, te enviaré las indicaciones al momento de confirmar el turno.
+        </div>
+
+        <button class="btn-primary" id="confirmBookingBtn">Solicitar turno</button>
+      </section>
+
+      <!-- Confirmación -->
+      <section class="card hidden" id="confirmationCard">
+        <div class="confirmation-box">
+          <h2>¡Turno agendado!</h2>
+          <p>Tu horario ya quedó reservado en nuestro sistema. Tocá el botón verde para avisar por WhatsApp y recibir indicaciones previas:</p>
+          <div class="summary-list" id="bookingSummary"></div>
+          <a href="#" target="_blank" rel="noopener" class="btn-whatsapp" id="whatsappSendBtn">
+            Enviar comprobante por WhatsApp
+          </a>
+          <button class="btn-secondary" style="margin-top: 12px; width: 100%;" id="newBookingBtn">
+            Sacar otro turno
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VISTA ADMIN -->
+    <section id="adminView" class="hidden">
+      <!-- Login PIN -->
+      <div class="card" id="adminLoginBox">
+        <div class="step-title">Panel de Administración</div>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+          Ingresá el PIN de Crazy Glam Studio (PIN inicial: <strong>1234</strong>).
+        </p>
+        <input type="password" id="adminPinInput" placeholder="PIN" maxlength="10" />
+        <button class="btn-primary" id="adminLoginBtn">Ingresar</button>
+      </div>
+
+      <!-- Panel activo -->
+      <div class="card hidden" id="adminDashboard">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <strong>Gestión Crazy Glam</strong>
+          <button class="btn-secondary" id="refreshCloudBtn">Actualizar nube</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="tab-btn active" data-tab="tabTurnos">Turnos</button>
+          <button class="tab-btn" data-tab="tabBloqueos">Bloqueos</button>
+          <button class="tab-btn" data-tab="tabServicios">Servicios</button>
+          <button class="tab-btn" data-tab="tabConfig">Config</button>
+        </div>
+
+        <!-- Tab Turnos -->
+        <div id="tabTurnos" class="admin-tab-content">
+          <div id="adminTurnosList"></div>
+        </div>
+
+        <!-- Tab Bloqueos -->
+        <div id="tabBloqueos" class="admin-tab-content hidden">
+          <label for="blockDate">Fecha a bloquear</label>
+          <input type="date" id="blockDate" />
+          <label for="blockType">Tipo de bloqueo</label>
+          <select id="blockType">
+            <option value="all">Todo el día</option>
+            <option value="morning">Turno mañana (09:00 a 12:00)</option>
+            <option value="afternoon">Turno tarde (15:00 a 19:00)</option>
+          </select>
+          <label for="blockReason">Motivo (opcional)</label>
+          <input type="text" id="blockReason" placeholder="Ej: Feriado, trámite personal" />
+          <button class="btn-primary" id="addBlockBtn">Bloquear fecha</button>
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 14px 0;" />
+          <div id="adminBloqueosList"></div>
+        </div>
+
+        <!-- Tab Servicios -->
+        <div id="tabServicios" class="admin-tab-content hidden">
+          <div id="adminServiciosList"></div>
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 14px 0;" />
+          <strong>Agregar nuevo servicio</strong>
+          <input type="text" id="newSvcName" placeholder="Nombre (ej: Retoque de lifting)" style="margin-top: 8px;" />
+          <input type="number" id="newSvcDuration" placeholder="Duración en minutos (ej: 60)" />
+          <input type="number" id="newSvcPrice" placeholder="Precio en pesos (ej: 25000)" />
+          <button class="btn-primary" id="addServiceBtn">Guardar servicio</button>
+        </div>
+
+        <!-- Tab Config -->
+        <div id="tabConfig" class="admin-tab-content hidden">
+          <label for="cfgWhatsapp">WhatsApp del estudio (con 549)</label>
+          <input type="text" id="cfgWhatsapp" />
+          <label for="cfgPin">Cambiar PIN de acceso Admin</label>
+          <input type="text" id="cfgPin" />
+          <button class="btn-primary" id="saveConfigBtn">Guardar configuración</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // URL de Firebase Realtime Database
+    const DB_URL = "https://crazy-glam-studio-default-rtdb.firebaseio.com";
+
+    // Valores por defecto de Crazy Glam Studio
+    const DEFAULT_SERVICES = [
+      { id: "svc1", name: "Lifting de pestañas full", duration: 80, price: 33000 },
+      { id: "svc2", name: "Laminado de cejas full", duration: 60, price: 32000 },
+      { id: "svc3", name: "Perfilado de cejas", duration: 45, price: 17000 }
+    ];
+
+    const DEFAULT_CONFIG = {
+      whatsapp: "5492954458185",
+      pin: "1234",
+      shifts: [
+        { start: "09:00", end: "12:00" },
+        { start: "15:00", end: "19:00" }
+      ],
+      workingDays: [1, 2, 3, 4, 5, 6] // Lunes (1) a Sábado (6)
+    };
+
+    // Estado en memoria sincronizado con Firebase
+    let state = {
+      turnos: [],
+      bloqueos: [],
+      services: [...DEFAULT_SERVICES],
+      config: { ...DEFAULT_CONFIG },
+      selectedServiceId: "svc1",
+      selectedDate: "",
+      selectedTime: "",
+      isAdminAuthenticated: false
+    };
+
+    // --- FUNCIONES DE CONEXIÓN A FIREBASE ---
+    async function cargarDatosNube() {
+      const syncEl = document.getElementById("syncStatus");
+      syncEl.textContent = "Sincronizando...";
+      try {
+        const [resTurnos, resBloqueos, resServices, resConfig] = await Promise.all([
+          fetch(`${DB_URL}/turnos.json`),
+          fetch(`${DB_URL}/bloqueos.json`),
+          fetch(`${DB_URL}/services.json`),
+          fetch(`${DB_URL}/config.json`)
+        ]);
+
+        const turnosObj = (await resTurnos.json()) || {};
+        const bloqueosObj = (await resBloqueos.json()) || {};
+        const servicesData = await resServices.json();
+        const configData = await resConfig.json();
+
+        state.turnos = Object.entries(turnosObj).map(([id, data]) => ({ id, ...data }));
+        state.bloqueos = Object.entries(bloqueosObj).map(([id, data]) => ({ id, ...data }));
+
+        if (Array.isArray(servicesData) && servicesData.length > 0) {
+          state.services = servicesData;
+        } else {
+          await guardarServiciosNube(DEFAULT_SERVICES);
+        }
+
+        if (configData && configData.whatsapp) {
+          state.config = { ...DEFAULT_CONFIG, ...configData };
+        } else {
+          await guardarConfigNube(DEFAULT_CONFIG);
+        }
+
+        if (!state.services.some(s => s.id === state.selectedServiceId) && state.services.length > 0) {
+          state.selectedServiceId = state.services[0].id;
+        }
+
+        syncEl.textContent = "En línea • Sincronizado";
+      } catch (error) {
+        console.error("Error leyendo Firebase:", error);
+        syncEl.textContent = "Sin conexión a la nube";
+      }
+    }
+
+    async function guardarTurnoNube(nuevoTurno) {
+      const res = await fetch(`${DB_URL}/turnos.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nuevoTurno)
+      });
+      return await res.json();
+    }
+
+    async function eliminarTurnoNube(idTurno) {
+      await fetch(`${DB_URL}/turnos/${idTurno}.json`, { method: "DELETE" });
+    }
+
+    async function guardarBloqueoNube(bloqueo) {
+      await fetch(`${DB_URL}/bloqueos.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bloqueo)
+      });
+    }
+
+    async function eliminarBloqueoNube(idBloqueo) {
+      await fetch(`${DB_URL}/bloqueos/${idBloqueo}.json`, { method: "DELETE" });
+    }
+
+    async function guardarServiciosNube(services) {
+      await fetch(`${DB_URL}/services.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(services)
+      });
+    }
+
+    async function guardarConfigNube(config) {
+      await fetch(`${DB_URL}/config.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(config)
+      });
+    }
+
+    // --- UTILIDADES DE TIEMPO ---
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToTime(mins) {
+      const h = String(Math.floor(mins / 60)).padStart(2, "0");
+      const m = String(mins % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function formatPrice(num) {
+      return "$" + Number(num).toLocaleString("es-AR");
+    }
+
+    function formatDuration(mins) {
+      if (mins < 60) return `${mins} min aprox.`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m === 0 ? `${h} hora aprox.` : `${h} h ${m} min aprox.`;
+    }
+
+    function formatDateAR(yyyyMmDd) {
+      const [y, m, d] = yyyyMmDd.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function getDayOfWeek(yyyyMmDd) {
+      const [y, m, d] = yyyyMmDd.split("-").map(Number);
+      return new Date(y, m - 1, d).getDay(); // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+    }
+
+    // --- RENDERIZADO CLIENTA ---
+    function renderServices() {
+      const container = document.getElementById("servicesList");
+      container.innerHTML = "";
+      state.services.forEach(svc => {
+        const div = document.createElement("div");
+        div.className = "service-item" + (svc.id === state.selectedServiceId ? " selected" : "");
+        div.innerHTML = `
+          <div>
+            <div class="service-name">${svc.name}</div>
+            <div class="service-meta">${formatDuration(svc.duration)}</div>
+          </div>
+          <div class="service-price">${formatPrice(svc.price)}</div>
+        `;
+        div.onclick = () => {
+          state.selectedServiceId = svc.id;
+          state.selectedTime = "";
+          renderServices();
+          renderSlots();
+        };
+        container.appendChild(div);
+      });
+    }
+
+    function renderSlots() {
+      const container = document.getElementById("slotsContainer");
+      const dateStr = state.selectedDate;
+      const service = state.services.find(s => s.id === state.selectedServiceId);
+
+      if (!dateStr || !service) {
+        container.innerHTML = `<p class="status-msg">Seleccioná un servicio y una fecha para ver horarios.</p>`;
+        return;
+      }
+
+      const day = getDayOfWeek(dateStr);
+      if (!state.config.workingDays.includes(day)) {
+        container.innerHTML = `<p class="status-msg" style="color: var(--danger);">Los domingos el estudio permanece cerrado. Elegí de lunes a sábado.</p>`;
+        return;
+      }
+
+      const dateBlocks = state.bloqueos.filter(b => b.date === dateStr);
+      if (dateBlocks.some(b => b.type === "all")) {
+        container.innerHTML = `<p class="status-msg" style="color: var(--danger);">No hay atención disponible en esta fecha.</p>`;
+        return;
+      }
+
+      const dayTurnos = state.turnos.filter(t => t.date === dateStr);
+      const step = 30; // Intervalos de 30 minutos para ofrecer horarios
+      const availableSlots = [];
+
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      state.config.shifts.forEach((shift, idx) => {
+        if (idx === 0 && dateBlocks.some(b => b.type === "morning")) return;
+        if (idx === 1 && dateBlocks.some(b => b.type === "afternoon")) return;
+
+        const shiftStart = timeToMinutes(shift.start);
+        const shiftEnd = timeToMinutes(shift.end);
+
+        for (let startMin = shiftStart; startMin + service.duration <= shiftEnd; startMin += step) {
+          if (dateStr === todayStr && startMin <= currentMinutes + 30) {
+            continue;
+          }
+
+          const endMin = startMin + service.duration;
+          const overlaps = dayTurnos.some(t => {
+            const tStart = timeToMinutes(t.time);
+            const tEnd = tStart + Number(t.duration);
+            return startMin < tEnd && endMin > tStart;
+          });
+
+          if (!overlaps) {
+            availableSlots.push(minutesToTime(startMin));
+          }
+        }
+      });
+
+      if (availableSlots.length === 0) {
+        container.innerHTML = `<p class="status-msg">No quedan horarios libres para este servicio en la fecha elegida.</p>`;
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "slots-grid";
+      availableSlots.forEach(timeStr => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn" + (state.selectedTime === timeStr ? " selected" : "");
+        btn.textContent = timeStr;
+        btn.onclick = () => {
+          state.selectedTime = timeStr;
+          renderSlots();
+        };
+        grid.appendChild(btn);
+      });
+
+      container.innerHTML = `<label style="margin-top: 6px;">Horarios disponibles</label>`;
+      container.appendChild(grid);
+    }
+
+    // --- CONFIRMAR RESERVA ---
+    document.getElementById("confirmBookingBtn").addEventListener("click", async () => {
+      const service = state.services.find(s => s.id === state.selectedServiceId);
+      const dateStr = state.selectedDate;
+      const timeStr = state.selectedTime;
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientPhone = document.getElementById("clientPhone").value.trim();
+      const clientNotes = document.getElementById("clientNotes").value.trim();
+
+      if (!service) return alert("Por favor elegí un servicio.");
+      if (!dateStr) return alert("Por favor elegí una fecha.");
+      if (!timeStr) return alert("Por favor elegí un horario disponible.");
+      if (!clientName) return alert("Ingresá tu nombre y apellido.");
+      if (!clientPhone) return alert("Ingresá tu número de WhatsApp.");
+
+      const btn = document.getElementById("confirmBookingBtn");
+      btn.disabled = true;
+      btn.textContent = "Guardando turno...";
+
+      try {
+        // Verificar nuevamente en la nube que nadie haya tomado el turno recién
+        await cargarDatosNube();
+        const startMin = timeToMinutes(timeStr);
+        const endMin = startMin + Number(service.duration);
+        const conflict = state.turnos.some(t => {
+          if (t.date !== dateStr) return false;
+          const tStart = timeToMinutes(t.time);
+          const tEnd = tStart + Number(t.duration);
+          return startMin < tEnd && endMin > tStart;
+        });
+
+        if (conflict) {
+          alert("Ese horario acaba de ser reservado por otra clienta. Por favor elegí otro horario.");
+          renderSlots();
+          btn.disabled = false;
+          btn.textContent = "Solicitar turno";
+          return;
+        }
+
+        const nuevoTurno = {
+          serviceId: service.id,
+          serviceName: service.name,
+          duration: Number(service.duration),
+          price: Number(service.price),
+          date: dateStr,
+          time: timeStr,
+          clientName,
+          clientPhone,
+          notes: clientNotes,
+          createdAt: new Date().toISOString()
+        };
+
+        await guardarTurnoNube(nuevoTurno);
+        await cargarDatosNube();
+
+        // Armar resumen y link de WhatsApp
+        const fechaLindo = formatDateAR(dateStr);
+        document.getElementById("bookingSummary").innerHTML = `
+          <p><strong>Servicio:</strong> ${service.name} (${formatPrice(service.price)})</p>
+          <p><strong>Día:</strong> ${fechaLindo}</p>
+          <p><strong>Hora:</strong> ${timeStr} hs</p>
+          <p><strong>Clienta:</strong> ${clientName}</p>
+          ${clientNotes ? `<p><strong>Notas:</strong> ${clientNotes}</p>` : ""}
+        `;
+
+        const msgText =
+          `¡Hola! Reservé un turno en *Crazy Glam Studio*:\n\n` +
+          `• *Servicio:* ${service.name}\n` +
+          `• *Día:* ${fechaLindo}\n` +
+          `• *Hora:* ${timeStr} hs\n` +
+          `• *Nombre:* ${clientName}\n` +
+          `• *Tel:* ${clientPhone}` +
+          (clientNotes ? `\n• *Notas:* ${clientNotes}` : "") +
+          `\n\nQuedo atenta a la confirmación e indicaciones previas. ¡Gracias!`;
+
+        const waPhone = state.config.whatsapp.replace(/\D/g, "");
+        document.getElementById("whatsappSendBtn").href =
+          `https://wa.me/${waPhone}?text=${encodeURIComponent(msgText)}`;
+
+        document.getElementById("confirmationCard").classList.remove("hidden");
+        document.getElementById("confirmationCard").scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        alert("Hubo un problema al guardar el turno. Revisá tu conexión e intentá de nuevo.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Solicitar turno";
+      }
+    });
+
+    document.getElementById("newBookingBtn").addEventListener("click", () => {
+      state.selectedTime = "";
+      document.getElementById("clientNotes").value = "";
+      document.getElementById("confirmationCard").classList.add("hidden");
+      renderSlots();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // --- PANEL ADMIN ---
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+      const clientView = document.getElementById("clientView");
+      const adminView = document.getElementById("adminView");
+      const btn = document.getElementById("toggleAdminBtn");
+
+      if (adminView.classList.contains("hidden")) {
+        clientView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        btn.textContent = "Volver";
+      } else {
+        adminView.classList.add("hidden");
+        clientView.classList.remove("hidden");
+        btn.textContent = "Admin";
+        renderServices();
+        renderSlots();
+      }
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === String(state.config.pin)) {
+        state.isAdminAuthenticated = true;
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        renderAdminAll();
+      } else {
+        alert("PIN incorrecto.");
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.add("hidden"));
+        tabBtn.classList.add("active");
+        document.getElementById(tabBtn.dataset.tab).classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("refreshCloudBtn").addEventListener("click", async () => {
+      await cargarDatosNube();
+      renderAdminAll();
+    });
+
+    function renderAdminAll() {
+      renderAdminTurnos();
+      renderAdminBloqueos();
+      renderAdminServicios();
+      document.getElementById("cfgWhatsapp").value = state.config.whatsapp;
+      document.getElementById("cfgPin").value = state.config.pin;
+    }
+
+    function renderAdminTurnos() {
+      const container = document.getElementById("adminTurnosList");
+      if (state.turnos.length === 0) {
+        container.innerHTML = `<p class="status-msg">No hay turnos agendados todavía.</p>`;
+        return;
+      }
+
+      const sorted = [...state.turnos].sort((a, b) =>
+        `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
+      );
+
+      container.innerHTML = "";
+      sorted.forEach(t => {
+        const cleanPhone = (t.clientPhone || "").replace(/\D/g, "");
+        const waClientPhone = cleanPhone.startsWith("54") ? cleanPhone : `549${cleanPhone}`;
+        const confirmMsg =
+          `¡Hola ${t.clientName}! Te confirmo tu turno en *Crazy Glam Studio* para *${t.serviceName}* el día *${formatDateAR(t.date)} a las ${t.time} hs*.\n\n` +
+          `Recordá asistir con la zona limpia y sin maquillaje/cremas. ¡Te espero!`;
+
+        const div = document.createElement("div");
+        div.className = "admin-item";
+        div.innerHTML = `
+          <div><strong>${formatDateAR(t.date)} - ${t.time} hs</strong> • ${t.serviceName}</div>
+          <div>Clienta: <strong>${t.clientName}</strong> (${t.clientPhone})</div>
+          ${t.notes ? `<div style="color: var(--muted);">Notas: ${t.notes}</div>` : ""}
+          <div class="admin-item-actions">
+            <a href="https://wa.me/${waClientPhone}?text=${encodeURIComponent(confirmMsg)}" target="_blank" rel="noopener"
+               style="background: var(--whatsapp); color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 7px; font-size: 0.8rem; font-weight: 600;">
+              Confirmar + Indicaciones
+            </a>
+            <button class="btn-danger" data-id="${t.id}">Cancelar turno</button>
+          </div>
+        `;
+        div.querySelector(".btn-danger").onclick = async () => {
+          if (confirm(`¿Cancelar el turno de ${t.clientName} (${formatDateAR(t.date)} ${t.time})?`)) {
+            await eliminarTurnoNube(t.id);
+            await cargarDatosNube();
+            renderAdminTurnos();
+          }
+        };
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById("addBlockBtn").addEventListener("click", async () => {
+      const date = document.getElementById("blockDate").value;
+      const type = document.getElementById("blockType").value;
+      const reason = document.getElementById("blockReason").value.trim();
+      if (!date) return alert("Seleccioná una fecha para bloquear.");
+
+      await guardarBloqueoNube({ date, type, reason });
+      document.getElementById("blockReason").value = "";
+      await cargarDatosNube();
+      renderAdminBloqueos();
+    });
+
+    function renderAdminBloqueos() {
+      const container = document.getElementById("adminBloqueosList");
+      if (state.bloqueos.length === 0) {
+        container.innerHTML = `<p class="status-msg">No hay fechas bloqueadas.</p>`;
+        return;
+      }
+
+      const labels = {
+        all: "Todo el día",
+        morning: "Mañana (09:00 - 12:00)",
+        afternoon: "Tarde (15:00 - 19:00)"
+      };
+
+      container.innerHTML = "";
+      state.bloqueos.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "admin-item";
+        div.innerHTML = `
+          <div><strong>${formatDateAR(b.date)}</strong> — ${labels[b.type] || b.type}</div>
+          ${b.reason ? `<div style="color: var(--muted);">${b.reason}</div>` : ""}
+          <div class="admin-item-actions">
+            <button class="btn-danger">Quitar bloqueo</button>
+          </div>
+        `;
+        div.querySelector(".btn-danger").onclick = async () => {
+          await eliminarBloqueoNube(b.id);
+          await cargarDatosNube();
+          renderAdminBloqueos();
+        };
+        container.appendChild(div);
+      });
+    }
+
+    function renderAdminServicios() {
+      const container = document.getElementById("adminServiciosList");
+      container.innerHTML = "";
+      state.services.forEach((svc, index) => {
+        const div = document.createElement("div");
+        div.className = "admin-item";
+        div.innerHTML = `
+          <div><strong>${svc.name}</strong></div>
+          <div>Duración: ${svc.duration} min • Precio: ${formatPrice(svc.price)}</div>
+          <div class="admin-item-actions">
+            <button class="btn-secondary edit-price-btn">Cambiar precio</button>
+            <button class="btn-danger del-svc-btn">Eliminar</button>
+          </div>
+        `;
+        div.querySelector(".edit-price-btn").onclick = async () => {
+          const nuevoPrecio = prompt(`Nuevo precio para ${svc.name}:`, svc.price);
+          if (nuevoPrecio && !isNaN(nuevoPrecio)) {
+            state.services[index].price = Number(nuevoPrecio);
+            await guardarServiciosNube(state.services);
+            renderAdminServicios();
+          }
+        };
+        div.querySelector(".del-svc-btn").onclick = async () => {
+          if (state.services.length <= 1) return alert("Debe quedar al menos un servicio activo.");
+          if (confirm(`¿Eliminar "${svc.name}"?`)) {
+            state.services.splice(index, 1);
+            await guardarServiciosNube(state.services);
+            renderAdminServicios();
+          }
+        };
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById("addServiceBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newSvcName").value.trim();
+      const duration = Number(document.getElementById("newSvcDuration").value);
+      const price = Number(document.getElementById("newSvcPrice").value);
+
+      if (!name || !duration || !price) return alert("Completá nombre, duración y precio.");
+
+      state.services.push({
+        id: "svc_" + Date.now(),
+        name,
+        duration,
+        price
+      });
+
+      await guardarServiciosNube(state.services);
+      document.getElementById("newSvcName").value = "";
+      document.getElementById("newSvcDuration").value = "";
+      document.getElementById("newSvcPrice").value = "";
+      renderAdminServicios();
+    });
+
+    document.getElementById("saveConfigBtn").addEventListener("click", async () => {
+      const whatsapp = document.getElementById("cfgWhatsapp").value.trim();
+      const pin = document.getElementById("cfgPin").value.trim();
+      if (!whatsapp || !pin) return alert("Completá WhatsApp y PIN.");
+
+      state.config.whatsapp = whatsapp;
+      state.config.pin = pin;
+      await guardarConfigNube(state.config);
+      alert("Configuración guardada en la nube.");
+    });
+
+    // --- INICIALIZACIÓN ---
+    async function init() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+
+      const dateInput = document.getElementById("dateInput");
+      dateInput.min = todayStr;
+      dateInput.value = todayStr;
+      state.selectedDate = todayStr;
+
+      dateInput.addEventListener("change", async (e) => {
+        state.selectedDate = e.target.value;
+        state.selectedTime = "";
+        await cargarDatosNube();
+        renderSlots();
+      });
+
+      await cargarDatosNube();
+      renderServices();
+      renderSlots();
+    }
+
+    init();
+  </script>
+</body>
+</html>
