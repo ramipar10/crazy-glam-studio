@@ -155,6 +155,7 @@
     }
 
     input[type="date"],
+    input[type="time"],
     input[type="text"],
     input[type="tel"],
     input[type="number"],
@@ -174,6 +175,37 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
+    }
+
+    .time-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .day-chip {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+    }
+
+    .day-chip.active {
+      background: var(--accent);
+      border-color: var(--primary);
+      color: var(--primary-dark);
     }
 
     .slots-grid {
@@ -303,7 +335,6 @@
       margin-bottom: 5px;
     }
 
-    /* Admin styles */
     .admin-tabs {
       display: flex;
       gap: 6px;
@@ -373,7 +404,7 @@
       <!-- Paso 2: Fecha y Hora -->
       <section class="card">
         <div class="step-title"><span class="step-badge">2</span> Elegí día y horario</div>
-        <label for="dateInput">Fecha (Lunes a Sábados)</label>
+        <label for="dateInput">Fecha</label>
         <input type="date" id="dateInput" />
         <div id="slotsContainer">
           <p class="status-msg">Seleccioná un servicio y una fecha para ver horarios disponibles.</p>
@@ -453,8 +484,8 @@
           <label for="blockType">Tipo de bloqueo</label>
           <select id="blockType">
             <option value="all">Todo el día</option>
-            <option value="morning">Turno mañana (09:00 a 12:00)</option>
-            <option value="afternoon">Turno tarde (15:00 a 19:00)</option>
+            <option value="morning">Primera franja</option>
+            <option value="afternoon">Segunda franja</option>
           </select>
           <label for="blockReason">Motivo (opcional)</label>
           <input type="text" id="blockReason" placeholder="Ej: Feriado, trámite personal" />
@@ -476,10 +507,47 @@
 
         <!-- Tab Config -->
         <div id="tabConfig" class="admin-tab-content hidden">
+          <label>Días de atención</label>
+          <div class="days-grid" id="daysSelector">
+            <div class="day-chip" data-day="1">Lun</div>
+            <div class="day-chip" data-day="2">Mar</div>
+            <div class="day-chip" data-day="3">Mié</div>
+            <div class="day-chip" data-day="4">Jue</div>
+            <div class="day-chip" data-day="5">Vie</div>
+            <div class="day-chip" data-day="6">Sáb</div>
+            <div class="day-chip" data-day="0">Dom</div>
+          </div>
+
+          <label>Franja horaria 1 (dejá vacío si no usás esta franja)</label>
+          <div class="time-pair">
+            <div>
+              <span style="font-size: 0.78rem; color: var(--muted);">Desde</span>
+              <input type="time" id="cfgShift1Start" />
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: var(--muted);">Hasta</span>
+              <input type="time" id="cfgShift1End" />
+            </div>
+          </div>
+
+          <label>Franja horaria 2 (dejá vacío si hoy hacés solo media jornada)</label>
+          <div class="time-pair">
+            <div>
+              <span style="font-size: 0.78rem; color: var(--muted);">Desde</span>
+              <input type="time" id="cfgShift2Start" />
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: var(--muted);">Hasta</span>
+              <input type="time" id="cfgShift2End" />
+            </div>
+          </div>
+
           <label for="cfgWhatsapp">WhatsApp del estudio (con 549)</label>
           <input type="text" id="cfgWhatsapp" />
+
           <label for="cfgPin">Cambiar PIN de acceso Admin</label>
           <input type="text" id="cfgPin" />
+
           <button class="btn-primary" id="saveConfigBtn">Guardar configuración</button>
         </div>
       </div>
@@ -487,10 +555,8 @@
   </div>
 
   <script>
-    // URL de Firebase Realtime Database
     const DB_URL = "https://crazy-glam-studio-default-rtdb.firebaseio.com";
 
-    // Valores por defecto de Crazy Glam Studio
     const DEFAULT_SERVICES = [
       { id: "svc1", name: "Lifting de pestañas full", duration: 80, price: 33000 },
       { id: "svc2", name: "Laminado de cejas full", duration: 60, price: 32000 },
@@ -504,15 +570,18 @@
         { start: "09:00", end: "12:00" },
         { start: "15:00", end: "19:00" }
       ],
-      workingDays: [1, 2, 3, 4, 5, 6] // Lunes (1) a Sábado (6)
+      workingDays: [1, 2, 3, 4, 5, 6]
     };
 
-    // Estado en memoria sincronizado con Firebase
     let state = {
       turnos: [],
       bloqueos: [],
       services: [...DEFAULT_SERVICES],
-      config: { ...DEFAULT_CONFIG },
+      config: {
+        ...DEFAULT_CONFIG,
+        shifts: DEFAULT_CONFIG.shifts.map(s => ({ ...s })),
+        workingDays: [...DEFAULT_CONFIG.workingDays]
+      },
       selectedServiceId: "svc1",
       selectedDate: "",
       selectedTime: "",
@@ -546,9 +615,14 @@
         }
 
         if (configData && configData.whatsapp) {
-          state.config = { ...DEFAULT_CONFIG, ...configData };
+          state.config = {
+            ...DEFAULT_CONFIG,
+            ...configData,
+            shifts: Array.isArray(configData.shifts) ? configData.shifts : DEFAULT_CONFIG.shifts.map(s => ({ ...s })),
+            workingDays: Array.isArray(configData.workingDays) ? configData.workingDays : [...DEFAULT_CONFIG.workingDays]
+          };
         } else {
-          await guardarConfigNube(DEFAULT_CONFIG);
+          await guardarConfigNube(state.config);
         }
 
         if (!state.services.some(s => s.id === state.selectedServiceId) && state.services.length > 0) {
@@ -603,7 +677,7 @@
       });
     }
 
-    // --- UTILIDADES DE TIEMPO ---
+    // --- UTILIDADES ---
     function timeToMinutes(hhmm) {
       const [h, m] = hhmm.split(":").map(Number);
       return h * 60 + m;
@@ -633,7 +707,7 @@
 
     function getDayOfWeek(yyyyMmDd) {
       const [y, m, d] = yyyyMmDd.split("-").map(Number);
-      return new Date(y, m - 1, d).getDay(); // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+      return new Date(y, m - 1, d).getDay();
     }
 
     // --- RENDERIZADO CLIENTA ---
@@ -672,7 +746,7 @@
 
       const day = getDayOfWeek(dateStr);
       if (!state.config.workingDays.includes(day)) {
-        container.innerHTML = `<p class="status-msg" style="color: var(--danger);">Los domingos el estudio permanece cerrado. Elegí de lunes a sábado.</p>`;
+        container.innerHTML = `<p class="status-msg" style="color: var(--danger);">No hay atención configurada para este día de la semana.</p>`;
         return;
       }
 
@@ -683,26 +757,29 @@
       }
 
       const dayTurnos = state.turnos.filter(t => t.date === dateStr);
-      const step = 30; // Intervalos de 30 minutos para ofrecer horarios
+      const step = 30;
       const availableSlots = [];
 
       const now = new Date();
       const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-      state.config.shifts.forEach((shift, idx) => {
+      const validShifts = (state.config.shifts || []).filter(s => s && s.start && s.end);
+
+      validShifts.forEach((shift, idx) => {
         if (idx === 0 && dateBlocks.some(b => b.type === "morning")) return;
         if (idx === 1 && dateBlocks.some(b => b.type === "afternoon")) return;
 
         const shiftStart = timeToMinutes(shift.start);
         const shiftEnd = timeToMinutes(shift.end);
+        if (shiftEnd <= shiftStart) return;
 
-        for (let startMin = shiftStart; startMin + service.duration <= shiftEnd; startMin += step) {
+        for (let startMin = shiftStart; startMin + Number(service.duration) <= shiftEnd; startMin += step) {
           if (dateStr === todayStr && startMin <= currentMinutes + 30) {
             continue;
           }
 
-          const endMin = startMin + service.duration;
+          const endMin = startMin + Number(service.duration);
           const overlaps = dayTurnos.some(t => {
             const tStart = timeToMinutes(t.time);
             const tEnd = tStart + Number(t.duration);
@@ -758,7 +835,6 @@
       btn.textContent = "Guardando turno...";
 
       try {
-        // Verificar nuevamente en la nube que nadie haya tomado el turno recién
         await cargarDatosNube();
         const startMin = timeToMinutes(timeStr);
         const endMin = startMin + Number(service.duration);
@@ -793,7 +869,6 @@
         await guardarTurnoNube(nuevoTurno);
         await cargarDatosNube();
 
-        // Armar resumen y link de WhatsApp
         const fechaLindo = formatDateAR(dateStr);
         document.getElementById("bookingSummary").innerHTML = `
           <p><strong>Servicio:</strong> ${service.name} (${formatPrice(service.price)})</p>
@@ -880,12 +955,37 @@
       renderAdminAll();
     });
 
+    // Chips de días en Config
+    document.querySelectorAll("#daysSelector .day-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        chip.classList.toggle("active");
+      });
+    });
+
+    function renderConfigForm() {
+      const activeDays = state.config.workingDays || [];
+      document.querySelectorAll("#daysSelector .day-chip").forEach(chip => {
+        const dayNum = Number(chip.dataset.day);
+        chip.classList.toggle("active", activeDays.includes(dayNum));
+      });
+
+      const s1 = (state.config.shifts && state.config.shifts[0]) || { start: "", end: "" };
+      const s2 = (state.config.shifts && state.config.shifts[1]) || { start: "", end: "" };
+
+      document.getElementById("cfgShift1Start").value = s1.start || "";
+      document.getElementById("cfgShift1End").value = s1.end || "";
+      document.getElementById("cfgShift2Start").value = s2.start || "";
+      document.getElementById("cfgShift2End").value = s2.end || "";
+
+      document.getElementById("cfgWhatsapp").value = state.config.whatsapp || "";
+      document.getElementById("cfgPin").value = state.config.pin || "";
+    }
+
     function renderAdminAll() {
       renderAdminTurnos();
       renderAdminBloqueos();
       renderAdminServicios();
-      document.getElementById("cfgWhatsapp").value = state.config.whatsapp;
-      document.getElementById("cfgPin").value = state.config.pin;
+      renderConfigForm();
     }
 
     function renderAdminTurnos() {
@@ -953,8 +1053,8 @@
 
       const labels = {
         all: "Todo el día",
-        morning: "Mañana (09:00 - 12:00)",
-        afternoon: "Tarde (15:00 - 19:00)"
+        morning: "Primera franja",
+        afternoon: "Segunda franja"
       };
 
       container.innerHTML = "";
@@ -1033,14 +1133,48 @@
     });
 
     document.getElementById("saveConfigBtn").addEventListener("click", async () => {
+      const selectedDays = [];
+      document.querySelectorAll("#daysSelector .day-chip.active").forEach(chip => {
+        selectedDays.push(Number(chip.dataset.day));
+      });
+
+      const s1Start = document.getElementById("cfgShift1Start").value;
+      const s1End = document.getElementById("cfgShift1End").value;
+      const s2Start = document.getElementById("cfgShift2Start").value;
+      const s2End = document.getElementById("cfgShift2End").value;
+
+      const shifts = [];
+      if (s1Start && s1End) {
+        if (timeToMinutes(s1End) <= timeToMinutes(s1Start)) {
+          return alert("En la franja 1, el horario 'Hasta' debe ser mayor que 'Desde'.");
+        }
+        shifts.push({ start: s1Start, end: s1End });
+      }
+      if (s2Start && s2End) {
+        if (timeToMinutes(s2End) <= timeToMinutes(s2Start)) {
+          return alert("En la franja 2, el horario 'Hasta' debe ser mayor que 'Desde'.");
+        }
+        shifts.push({ start: s2Start, end: s2End });
+      }
+
       const whatsapp = document.getElementById("cfgWhatsapp").value.trim();
       const pin = document.getElementById("cfgPin").value.trim();
+
+      if (selectedDays.length === 0) return alert("Elegí al menos un día de atención.");
+      if (shifts.length === 0) return alert("Configurá al menos una franja horaria completa (Desde y Hasta).");
       if (!whatsapp || !pin) return alert("Completá WhatsApp y PIN.");
 
-      state.config.whatsapp = whatsapp;
-      state.config.pin = pin;
+      state.config = {
+        ...state.config,
+        workingDays: selectedDays,
+        shifts,
+        whatsapp,
+        pin
+      };
+
       await guardarConfigNube(state.config);
-      alert("Configuración guardada en la nube.");
+      state.selectedTime = "";
+      alert("Franjas horarias y configuración guardadas en la nube.");
     });
 
     // --- INICIALIZACIÓN ---
